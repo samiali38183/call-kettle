@@ -61,16 +61,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph dev["Development"]
-        sami["Sami: product, policy,<br/>review of booking and caller-data code"]
-        cc["Claude Code:<br/>in-repo changes against the suite"]
-        hm["Hermes Agent:<br/>QA tasks, checks, coordination"]
-        suite["Offline pytest suite"]
-        sami --> cc
-        sami --> hm
-        cc --> suite
-        hm --> suite
-    end
+    review["Review booking and caller-data changes"] --> suite["Offline pytest suite"]
     suite --> gh["GitHub<br/>branch and pull request"]
     gh --> ci["GitHub Actions ci.yml<br/>Python 3.12, offline tests"]
     ci --> deploy["Operator runs flyctl deploy<br/>(CI does not deploy)"]

@@ -118,7 +118,7 @@ This repository is a sanitized export of a larger private codebase, with no secr
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module-by-module walk-through |
 | [docs/SECURITY_EVALUATION.md](docs/SECURITY_EVALUATION.md) | Tool-call trust boundary, method, full results table, defects found, limits |
 | [docs/SECURITY_INVARIANTS.md](docs/SECURITY_INVARIANTS.md) | The properties the server keeps, with evidence and framework mapping |
-| [docs/AGENT_WORK.md](docs/AGENT_WORK.md) | How coding agents were used on this project |
+| [docs/BACKEND_GUIDE.md](docs/BACKEND_GUIDE.md) | Call handling, policy validation and tests |
 | [backend/README.md](backend/README.md) | Backend operations notes |
 
 `backend/` holds the application, `backend/clients/` the fictional sample tenants, `backend/qa/` the evaluation and benchmarks, `backend/tests/` the offline suite, and `marketing/` a scanner for a configured private price in public text. Built by Sami Ali ([portfolio](https://samiali38183.github.io/)).

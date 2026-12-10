@@ -1,4 +1,4 @@
-# Agent instructions: Call Kettle public snapshot
+# Contributing to the Call Kettle public snapshot
 
 This is a sanitized public snapshot of Call Kettle (FastAPI, Twilio, a Claude Haiku tool-use agent, YAML tenants, SQLite). Treat it as a portfolio and practice repo.
 
@@ -19,4 +19,4 @@ This is a sanitized public snapshot of Call Kettle (FastAPI, Twilio, a Claude Ha
 - `backend/clients/*.yaml`: tenant configs
 - `backend/tests/`: the pytest suite
 - `marketing/pricing_audit.py`: checks public text for a configured private price
-- `docs/AGENT_WORK.md`: how the coding agents were used on this project
+- `docs/BACKEND_GUIDE.md`: call handling, policy validation and tests

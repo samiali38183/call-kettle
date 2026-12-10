@@ -1,6 +1,6 @@
-# How I used coding agents on this project
+# Backend implementation and tests
 
-I wrote Call Kettle by hand and with two coding agents, Claude Code and Hermes Agent. This note covers how that worked, how the product's own agent is put together, and which files are worth reading. It's a sanitized snapshot, and production stays private.
+This guide covers the call loop, tenant policy checks and tests in the public snapshot.
 
 ## 1. The product's tool-use loop
 
@@ -23,7 +23,7 @@ The model proposes and the code decides. Anything with consequences is enforced 
 
 ## 3. Tests as the gate
 
-I accept agent-written changes when `cd backend && python -m pytest -q` passes. The suite has 93 test files and covers failure modes as well as the happy path:
+Run `cd backend && python -m pytest -q`. The suite covers failure modes as well as the happy path:
 
 - `test_agent.py`, `test_failures.py`: loop behavior, model errors, fallback to the owner's phone
 - `test_isolation.py`: one tenant's config can't read or book into another's data
@@ -31,28 +31,15 @@ I accept agent-written changes when `cd backend && python -m pytest -q` passes. 
 - `test_config.py`: the schema rejects bad YAML
 - `*_regressions.py`: each file pins a bug that was found and fixed
 
-CI (`.github/workflows/ci.yml`) runs the same command on Python 3.12. When an agent fixes a bug, I expect a failing test first and then the fix.
+CI (`.github/workflows/ci.yml`) runs the same command on Python 3.12. Bug fixes should include a regression test that fails before the fix.
 
 This snapshot isn't a perfect copy of the private suite. `backend/tests/snapshot_known_failures.txt` lists the tests that fail here because the export dropped files they read or rewrote their fixtures, and `conftest.py` marks them `xfail` so they stay visible in the pytest summary. Before I added that, CI on this repository was red because two test files couldn't be collected at all. A test gate is only as good as the process that keeps it green.
 
 ## 4. Checking public text
 
-`marketing/pricing_audit.py` scans public text for a configured private price and for template tokens or structured-data keys that would render one. The price comes from an environment variable and is never stored in the repository. I use it to check anything an agent writes for public pages, and `backend/tests/test_pricing_audit.py` covers it with made-up prices. The private tool that checked copy against a table of product facts, and the sales documents it read, are not in this snapshot.
+`marketing/pricing_audit.py` scans public text for a configured private price and for template tokens or structured-data keys that would render one. The price comes from an environment variable and is never stored in the repository. It checks public pages, and `backend/tests/test_pricing_audit.py` covers it with made-up prices. The private tool that checked copy against a table of product facts, and the sales documents it read, are not in this snapshot.
 
-## 5. Who did what
-
-| Who | Role | Evidence |
-|---|---|---|
-| Sami Ali | Product decisions, the policy model (what the AI may and may not do on a call), review of anything touching bookings or caller data, deploys | `AGENTS.md` and `CLAUDE.md` rules, this note |
-| Claude Code | Implementation in the repo, refactors under the existing suite, regression tests for reported bugs, working under the rules in `CLAUDE.md` | `CLAUDE.md` and `AGENTS.md`; the private commit history isn't in this snapshot |
-| Hermes Agent | A local agent runtime for QA tasks, repo chores, scheduled health checks and status briefs, and the reviewer for integration and claim levels (what may be called implemented, tested or deployed). A board of lane claims kept parallel sessions from colliding | my private project notes and work board, which this repo can't reproduce |
-| Claude Haiku | The model the product calls at runtime through the Anthropic API. It isn't a development agent | `backend/app/config.py` (`model` default), `agent.py` |
-
-The agents helped most with test scaffolding, refactors under an existing suite, regression tests for reported bugs and repo chores. I use claim levels (proposed, implemented, unit tested, integration tested, deployed, production verified) because an agent saying something "works" isn't evidence. The status table in the README follows the same idea.
-
-I'm not claiming that agents ran the product, that agent output was merged without review, or that you could reproduce the Hermes and Claude Code workflow from this snapshot, which leaves out the private tooling.
-
-## 6. What to read
+## 5. What to read
 
 | Path | What's in it |
 |---|---|
